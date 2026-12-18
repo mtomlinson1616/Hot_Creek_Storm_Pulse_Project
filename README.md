@@ -2,7 +2,7 @@
 
 A reproducible one-dimensional visualization of the January 2, 2017 storm pulse moving through the synthetic stream network of the Hot Creek watershed near Mammoth Lakes, California.
 
-This project was completed by Miles Tomlinson for GEOG 576 at San Diego State University.
+This project was completed by Miles Tomlinson at San Diego State University.
 
 ## Project overview
 
