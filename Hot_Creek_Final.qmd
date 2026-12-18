@@ -1,0 +1,183 @@
+---
+title: "Conceptual Storm-Pulse Routing in the Hot Creek Watershed"
+subtitle: "A reproducible one-dimensional visualization of the January 2, 2017 precipitation event"
+author: "Miles Tomlinson"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    embed-resources: false
+    theme: cosmo
+---
+
+## Introduction
+
+The Hot Creek watershed, located in California's eastern Sierra Nevada, provides a useful setting for examining the distinction between a precipitation input, its translation through a channel network, and the hydrologic response measured at a downstream gage. This project integrates a previously delineated synthetic stream network with hourly precipitation and 15-minute discharge records to analyze the largest complete precipitation event identified in the processed 2008--2024 record.
+
+The primary objective was to create a reproducible one-dimensional visualization of the storm pulse moving through the synthetic network. Effective precipitation was estimated from the event runoff ratio, where each reach was characterized by length, Strahler stream order, and endpoint slope. The pulse was routed using a length-based travel-time model. The resulting animation synchronizes the modeled network pulse with the observed precipitation and discharge records. The model is conceptual, representing a channel-network translation under explicit simplifying assumptions rather than producing calibrated or forecast discharge.
+
+## Study area and data
+
+Hot Creek drains an area of 68.3 mi² upstream of USGS monitoring location 10265150, Hot Creek at Flume near Mammoth Lakes, California. The analysis uses the following spatial and time-series inputs.
+
+| Component | Source and processing |
+|---|---|
+| Drainage area | 68.3 mi², associated with USGS 10265150 |
+| Hourly precipitation | NOAA GHCNh station USW00003181, Mammoth Yosemite Airport; processed 2008--2024 record |
+| Observed discharge | USGS 10265150; processed continuous record with 15-minute observations during the selected window |
+| Synthetic stream network | ArcGIS Pro Fill, Flow Direction, Flow Accumulation, a 30,000-cell initiation threshold, Stream Order, Stream to Feature, and watershed clipping |
+| Watershed boundary | USGS StreamStats watershed shapefile |
+| Reach elevations | Filled Hot Creek elevation raster (`hotc_fill`) |
+| Metric coordinate system | WGS 84 / UTM zone 11N (EPSG:32611) |
+
+The clipped stream layer was selected instead of the unclipped layer because its 3,326 reaches form a fully connected directed network with one terminal node. The network terminal is approximately 0.46 m from the raster pour point. The separate StreamStats point is approximately 217 m west of the network terminus; both locations are retained in the processed GeoPackage. Routing distances refer to the raster-aligned network terminus.
+
+## Methods
+
+### Event selection and preparation
+
+The prior event analysis defined precipitation events using a 0.1 mm/h threshold and a 12-hour dry gap. The largest complete event in the ranked processed record was event 265, which began January 2, 2017 at 05:00 UTC and ended at 17:00 UTC. All 13 event hours contained positive reported precipitation. The synchronized visualization covers January 1 at 17:00 UTC through January 5 at 17:00 UTC, providing a 96-hour window around the event. The discharge series contains 385 observations at 15-minute intervals with no gaps during this window.
+
+An additional 7.1 mm of precipitation occurred after the selected event but within the 96-hour display window. These later observations are shown in a different color in the animation and were excluded from the routed input so that the model represents only the selected January 2 event.
+
+The event runoff ratio was inherited from the prior baseflow-separation analysis and calculated as the ratio of estimated direct runoff volume to precipitation volume:
+
+$$
+C_r = \frac{V_{direct}}{V_{precip}}
+    = \frac{2.473\ \text{acre-ft}}{13{,}452.052\ \text{acre-ft}}
+    = 0.00018384.
+$$
+
+Hourly effective precipitation was estimated by multiplying the selected event's hourly precipitation by this runoff ratio:
+
+$$
+P_{e,t}=C_r P_t.
+$$
+
+The resulting event-total effective precipitation was 0.01724 mm. All timestamps were standardized to UTC. Hours without positive precipitation reports were retained as zero values from the existing processed dataset; consequently, they should not be interpreted as independently verified dry observations.
+
+### Reach characterization
+
+The clipped stream feature class was reprojected from geographic coordinates to UTM zone 11N before calculating reach lengths. Strahler orders were retained from the ArcGIS `grid_code` field. Elevation was sampled at the upstream and downstream endpoint of every reach from the filled DEM, and endpoint slope was calculated as
+
+$$
+S_i=\frac{z_{up,i}-z_{down,i}}{L_i},
+$$
+
+where $z_{up,i}$ and $z_{down,i}$ are endpoint elevations and $L_i$ is projected reach length. The original `from_node` and `to_node` identifiers established directed connectivity. A reverse traversal from the terminal node was then used to calculate the cumulative along-channel distance from each reach to the outlet.
+
+The final network contained no disconnected reaches, loops, negative endpoint slopes, or missing DEM endpoint samples. A total of 302 reaches had zero endpoint slope, primarily reflecting local flat areas in the filled elevation surface. Slope was characterized for reporting but was not used to modify travel velocity.
+
+### Length-based pulse routing
+
+A uniform channel velocity of 2 m/s was assumed throughout the network. Reach travel time was therefore calculated as
+
+$$
+\tau_i=\frac{L_i}{v},
+$$
+
+where $v$ is the assumed velocity. The effective-precipitation signal was applied uniformly across the network on a 15-minute model time step. Each reach received a local, length-weighted signal at its midpoint, delayed by half of its reach travel time. Signals arriving from upstream reaches were combined at each confluence and delayed by the full travel time of the receiving reach. Linear interpolation represented delays that fell between 15-minute model steps.
+
+The accumulated signal for each reach was divided by its total upstream contributing channel length and normalized to the maximum effective-precipitation intensity for display. Network color therefore represents relative routed intensity from zero to one, not discharge. Line width represents Strahler stream order.
+
+### Model assumptions
+
+The visualization relies on the following assumptions:
+
+1. Precipitation observed at Mammoth Yosemite Airport is applied uniformly across the watershed.
+2. The event runoff ratio converts hourly precipitation to effective precipitation using a constant linear proportion.
+3. Channel velocity is spatially and temporally constant at 2 m/s.
+4. Channel length is used as a proxy source weight rather than measured contributing area.
+5. Routed signals combine at confluences without explicit hydraulic attenuation, floodplain storage, or loss.
+6. Groundwater exchange, snow accumulation and melt, infiltration dynamics, and other hillslope-storage processes are not simulated.
+7. Reach slope is reported as a network characteristic but does not influence velocity in this implementation.
+
+These assumptions make the animation reproducible and interpretable, but they also limit its use to conceptual visualization rather than calibrated runoff simulation.
+
+## Results
+
+### Event metrics
+
+| Event metric | Value |
+|---|---:|
+| Selected event | January 2, 2017 |
+| Precipitation duration | 13 h |
+| Total selected precipitation | 93.8 mm (3.69 in) |
+| Maximum hourly precipitation | 12.2 mm/h |
+| Estimated direct runoff volume | 2.473 acre-ft |
+| Event runoff ratio | 0.0184% |
+| Effective precipitation depth | 0.01724 mm |
+| Observed peak discharge in display window | 37.6 cfs |
+| Peak-precipitation to peak-discharge interval | 68 h |
+| Subsequent precipitation in display window | 7.1 mm |
+
+### Network and routing metrics
+
+| Network metric | Value |
+|---|---:|
+| Reaches | 3,326 |
+| Nodes | 3,327 |
+| Terminal nodes | 1 |
+| Headwater nodes | 1,666 |
+| Maximum Strahler order | 7 |
+| Total channel length | 964.50 km |
+| Longest flow path | 40.68 km |
+| Assumed channel velocity | 2 m/s |
+| Maximum modeled channel travel time | 5.65 h |
+| Modeled outlet-pulse peak | January 2 at 13:15 UTC |
+| Modeled outlet peak relative intensity | 0.839 |
+| Median endpoint slope | 0.0510 m/m |
+| Reaches with zero endpoint slope | 302 |
+
+The modeled outlet pulse peaked approximately 4.25 hours after the beginning of the hour containing the maximum observed precipitation intensity. This timing is consistent with the short channel travel times prescribed by the constant-velocity model. It should not be interpreted as a simulation of the much later measured discharge peak.
+
+### Synchronized visualization
+
+![Hot Creek synthetic stream network and synchronized precipitation and discharge records. Network color indicates relative routed intensity, line width indicates Strahler order, and the orange vertical line marks the common timestamp.](outputs/Hot_Creek_Storm_Pulse_Preview.png){fig-alt="Hot Creek stream network with a routed storm pulse displayed beside hourly precipitation and observed discharge."}
+
+{{< video outputs/Hot_Creek_Storm_Pulse_R.mp4 >}}
+
+The animation synchronizes the relative modeled network intensity, hourly precipitation record, and observed discharge hydrograph. Blue precipitation bars identify the selected storm, while orange bars identify later precipitation that appears in the display window but is excluded from the routed input. Gray reaches indicate negligible modeled intensity. Because the full 96-hour period is compressed into approximately 24 seconds, the initial network response appears rapid; this is consistent with the maximum modeled channel travel time of 5.65 hours.
+
+## Discussion and limitations
+
+The most important comparison is between the short channel-translation times imposed by the routing model and the much longer timing of the measured gage response. The modeled outlet pulse peaks on January 2 at 13:15 UTC, whereas the highest observed discharge in the display window occurs 68 hours after the maximum hourly precipitation. These quantities are not directly equivalent: the former describes an idealized effective-precipitation signal moving through the channel network, while the latter reflects the integrated watershed response measured at the gage.
+
+The difference demonstrates why the animation should not be interpreted as a calibrated forecast. The observed hydrograph may reflect antecedent moisture conditions, groundwater and subsurface storage, precipitation phase, snow accumulation or melt, and additional precipitation after the selected event. Because the event occurred in January, temporary snow storage is a plausible contributor to the subdued immediate response; however, the available precipitation and discharge records do not independently establish precipitation phase or quantify snowmelt. The subsequent 7.1 mm of precipitation also complicates attribution of the later discharge peak exclusively to the January 2 event.
+
+The very small event runoff ratio further limits the absolute effective input. Its value depends on the previous baseflow-separation method, the assumed watershed area, and the use of one airport station to represent basin-wide precipitation. The point precipitation record may not capture orographic variability across the watershed. Similarly, the length-weighting method does not reproduce differences in contributing area, and endpoint slopes derived from a filled DEM can flatten locally. A more physically representative model would incorporate spatially distributed precipitation, precipitation-phase or snowpack information, reach-specific or calibrated velocities, contributing areas, attenuation, and subsurface storage.
+
+Despite these limitations, the model meets its intended purpose and provides a transparent and reproducible representation of how a prescribed storm signal translates through the topology of the synthetic stream network. Its assumptions remain visible and can be modified in subsequent sensitivity experiments.
+
+## Conclusion
+
+This project connected a DEM-derived synthetic stream network with independently observed precipitation and discharge records to visualize the January 2, 2017 storm pulse in the Hot Creek watershed. The final network contains 3,326 connected reaches, seven Strahler orders, and a 40.68 km longest flow path. Under the assumed 2 m/s channel velocity, the maximum modeled travel time is 5.65 hours.
+
+The substantially longer interval to the observed discharge peak emphasizes that channel translation alone cannot represent the complete Hot Creek response. Snow and subsurface storage, spatial precipitation variability, antecedent conditions, and later precipitation are all absent or simplified in the model. The animation is therefore most useful as a reproducible visualization of network routing and as a foundation for future sensitivity analysis, rather than as a predictive discharge model.
+
+## Reproducibility
+
+The final animation embedded in this report was generated in R using `scripts/route_and_animate.R`. The project package also includes the projected stream-network GeoPackage, reach-level attributes, selected hourly precipitation, 15-minute discharge, event metrics, and the modeled outlet signal. Running the script from the RStudio project directory reconstructs the routed signal, animation frames, outlet time series, and final MP4.
+
+The repository is organized as follows:
+
+| Location | Contents |
+|---|---|
+| `data/` | Processed event data, reach attributes, network statistics, and routing GeoPackage |
+| `scripts/route_and_animate.R` | Reproducible routing and animation workflow |
+| `outputs/` | Animation, preview image, modeled outlet signal, and generated frames |
+| `Hot_Creek_Final.qmd` | Quarto report source |
+| `README.md` | Setup, workflow, assumptions, and file descriptions |
+
+The large raw DEM and intermediate ArcGIS rasters are not duplicated in the repository. Their derived, analysis-ready reach characteristics are included so the final routing and animation can be reproduced without distributing unnecessarily large source files.
+
+## References
+
+Esri. (n.d.). *Hydrology geoprocessing functions—ArcGIS Pro*. https://pro.arcgis.com/en/pro-app/latest/arcpy/spatial-analyst/hydrology-geoprocessing-functions.htm
+
+Menne, M. J., Noone, S., Casey, N. W., Dunn, R. H., McNeill, S., Kantor, D., Thorne, P. W., Orcutt, K., Cunningham, S., & Risavi, N. (2023). *Global Historical Climatology Network-Hourly (GHCNh)* [Dataset]. NOAA National Centers for Environmental Information. https://doi.org/10.25921/jp3d-3v19
+
+U.S. Geological Survey. (n.d.). *Hot Creek at Flume near Mammoth Lakes, California—Monitoring location USGS-10265150*. Water Data for the Nation. https://waterdata.usgs.gov/monitoring-location/USGS-10265150/
+
+U.S. Geological Survey. (n.d.). *StreamStats*. https://streamstats.usgs.gov/ss/
+

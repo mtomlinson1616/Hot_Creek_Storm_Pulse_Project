@@ -1,0 +1,30 @@
+{
+  "reaches": 3326,
+  "nodes": 3327,
+  "terminal_nodes": 1,
+  "outlet_node": 327,
+  "outlet_lon": -118.81515904135102,
+  "outlet_lat": 37.669213753652,
+  "node_max_gap_m": 0.0,
+  "headwater_nodes": 1666,
+  "total_length_km": 964.5043846860831,
+  "longest_flow_path_km": 40.67527331094656,
+  "max_travel_time_h": 5.649343515409244,
+  "assumed_velocity_m_s": 2,
+  "max_order": 7,
+  "orders": {
+    "1": 1666,
+    "2": 843,
+    "3": 390,
+    "7": 46,
+    "4": 235,
+    "5": 115,
+    "6": 31
+  },
+  "missing_slope": 0,
+  "negative_slope": 0,
+  "flat_slope": 302,
+  "median_slope": 0.05104890223022053,
+  "min_slope": 0.0,
+  "max_slope": 0.7326420509205156
+}

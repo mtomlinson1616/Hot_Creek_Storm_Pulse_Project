@@ -1,0 +1,8 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+.quarto/
+outputs/r_frames/
+outputs/_frames/

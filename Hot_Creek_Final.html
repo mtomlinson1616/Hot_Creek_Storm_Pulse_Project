@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Miles Tomlinson">
+
+<title>Conceptual Storm-Pulse Routing in the Hot Creek Watershed</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Hot_Creek_Final_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Hot_Creek_Final_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Hot_Creek_Final_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Hot_Creek_Final_files/libs/quarto-html/popper.min.js"></script>
+<script src="Hot_Creek_Final_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Hot_Creek_Final_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Hot_Creek_Final_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Hot_Creek_Final_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Hot_Creek_Final_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Hot_Creek_Final_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Hot_Creek_Final_files/libs/bootstrap/bootstrap-c2e55264ed47ce3b2e0326a2269f9400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="Hot_Creek_Final_files/libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="Hot_Creek_Final_files/libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#study-area-and-data" id="toc-study-area-and-data" class="nav-link" data-scroll-target="#study-area-and-data">Study area and data</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
+  <ul class="collapse">
+  <li><a href="#event-selection-and-preparation" id="toc-event-selection-and-preparation" class="nav-link" data-scroll-target="#event-selection-and-preparation">Event selection and preparation</a></li>
+  <li><a href="#reach-characterization" id="toc-reach-characterization" class="nav-link" data-scroll-target="#reach-characterization">Reach characterization</a></li>
+  <li><a href="#length-based-pulse-routing" id="toc-length-based-pulse-routing" class="nav-link" data-scroll-target="#length-based-pulse-routing">Length-based pulse routing</a></li>
+  <li><a href="#model-assumptions" id="toc-model-assumptions" class="nav-link" data-scroll-target="#model-assumptions">Model assumptions</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#event-metrics" id="toc-event-metrics" class="nav-link" data-scroll-target="#event-metrics">Event metrics</a></li>
+  <li><a href="#network-and-routing-metrics" id="toc-network-and-routing-metrics" class="nav-link" data-scroll-target="#network-and-routing-metrics">Network and routing metrics</a></li>
+  <li><a href="#synchronized-visualization" id="toc-synchronized-visualization" class="nav-link" data-scroll-target="#synchronized-visualization">Synchronized visualization</a></li>
+  </ul></li>
+  <li><a href="#discussion-and-limitations" id="toc-discussion-and-limitations" class="nav-link" data-scroll-target="#discussion-and-limitations">Discussion and limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Conceptual Storm-Pulse Routing in the Hot Creek Watershed</h1>
+<p class="subtitle lead">A reproducible one-dimensional visualization of the January 2, 2017 precipitation event</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Miles Tomlinson </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>The Hot Creek watershed, located in California’s eastern Sierra Nevada, provides a useful setting for examining the distinction between a precipitation input, its translation through a channel network, and the hydrologic response measured at a downstream gage. This project integrates a previously delineated synthetic stream network with hourly precipitation and 15-minute discharge records to analyze the largest complete precipitation event identified in the processed 2008–2024 record.</p>
+<p>The primary objective was to create a reproducible one-dimensional visualization of the storm pulse moving through the synthetic network. Effective precipitation was estimated from the event runoff ratio, where each reach was characterized by length, Strahler stream order, and endpoint slope. The pulse was routed using a length-based travel-time model. The resulting animation synchronizes the modeled network pulse with the observed precipitation and discharge records. The model is conceptual, representing a channel-network translation under explicit simplifying assumptions rather than producing calibrated or forecast discharge.</p>
+</section>
+<section id="study-area-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="study-area-and-data">Study area and data</h2>
+<p>Hot Creek drains an area of 68.3 mi² upstream of USGS monitoring location 10265150, Hot Creek at Flume near Mammoth Lakes, California. The analysis uses the following spatial and time-series inputs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Source and processing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Drainage area</td>
+<td>68.3 mi², associated with USGS 10265150</td>
+</tr>
+<tr class="even">
+<td>Hourly precipitation</td>
+<td>NOAA GHCNh station USW00003181, Mammoth Yosemite Airport; processed 2008–2024 record</td>
+</tr>
+<tr class="odd">
+<td>Observed discharge</td>
+<td>USGS 10265150; processed continuous record with 15-minute observations during the selected window</td>
+</tr>
+<tr class="even">
+<td>Synthetic stream network</td>
+<td>ArcGIS Pro Fill, Flow Direction, Flow Accumulation, a 30,000-cell initiation threshold, Stream Order, Stream to Feature, and watershed clipping</td>
+</tr>
+<tr class="odd">
+<td>Watershed boundary</td>
+<td>USGS StreamStats watershed shapefile</td>
+</tr>
+<tr class="even">
+<td>Reach elevations</td>
+<td>Filled Hot Creek elevation raster (<code>hotc_fill</code>)</td>
+</tr>
+<tr class="odd">
+<td>Metric coordinate system</td>
+<td>WGS 84 / UTM zone 11N (EPSG:32611)</td>
+</tr>
+</tbody>
+</table>
+<p>The clipped stream layer was selected instead of the unclipped layer because its 3,326 reaches form a fully connected directed network with one terminal node. The network terminal is approximately 0.46 m from the raster pour point. The separate StreamStats point is approximately 217 m west of the network terminus; both locations are retained in the processed GeoPackage. Routing distances refer to the raster-aligned network terminus.</p>
+</section>
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<section id="event-selection-and-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="event-selection-and-preparation">Event selection and preparation</h3>
+<p>The prior event analysis defined precipitation events using a 0.1 mm/h threshold and a 12-hour dry gap. The largest complete event in the ranked processed record was event 265, which began January 2, 2017 at 05:00 UTC and ended at 17:00 UTC. All 13 event hours contained positive reported precipitation. The synchronized visualization covers January 1 at 17:00 UTC through January 5 at 17:00 UTC, providing a 96-hour window around the event. The discharge series contains 385 observations at 15-minute intervals with no gaps during this window.</p>
+<p>An additional 7.1 mm of precipitation occurred after the selected event but within the 96-hour display window. These later observations are shown in a different color in the animation and were excluded from the routed input so that the model represents only the selected January 2 event.</p>
+<p>The event runoff ratio was inherited from the prior baseflow-separation analysis and calculated as the ratio of estimated direct runoff volume to precipitation volume:</p>
+<p><span class="math display">\[
+C_r = \frac{V_{direct}}{V_{precip}}
+    = \frac{2.473\ \text{acre-ft}}{13{,}452.052\ \text{acre-ft}}
+    = 0.00018384.
+\]</span></p>
+<p>Hourly effective precipitation was estimated by multiplying the selected event’s hourly precipitation by this runoff ratio:</p>
+<p><span class="math display">\[
+P_{e,t}=C_r P_t.
+\]</span></p>
+<p>The resulting event-total effective precipitation was 0.01724 mm. All timestamps were standardized to UTC. Hours without positive precipitation reports were retained as zero values from the existing processed dataset; consequently, they should not be interpreted as independently verified dry observations.</p>
+</section>
+<section id="reach-characterization" class="level3">
+<h3 class="anchored" data-anchor-id="reach-characterization">Reach characterization</h3>
+<p>The clipped stream feature class was reprojected from geographic coordinates to UTM zone 11N before calculating reach lengths. Strahler orders were retained from the ArcGIS <code>grid_code</code> field. Elevation was sampled at the upstream and downstream endpoint of every reach from the filled DEM, and endpoint slope was calculated as</p>
+<p><span class="math display">\[
+S_i=\frac{z_{up,i}-z_{down,i}}{L_i},
+\]</span></p>
+<p>where <span class="math inline">\(z_{up,i}\)</span> and <span class="math inline">\(z_{down,i}\)</span> are endpoint elevations and <span class="math inline">\(L_i\)</span> is projected reach length. The original <code>from_node</code> and <code>to_node</code> identifiers established directed connectivity. A reverse traversal from the terminal node was then used to calculate the cumulative along-channel distance from each reach to the outlet.</p>
+<p>The final network contained no disconnected reaches, loops, negative endpoint slopes, or missing DEM endpoint samples. A total of 302 reaches had zero endpoint slope, primarily reflecting local flat areas in the filled elevation surface. Slope was characterized for reporting but was not used to modify travel velocity.</p>
+</section>
+<section id="length-based-pulse-routing" class="level3">
+<h3 class="anchored" data-anchor-id="length-based-pulse-routing">Length-based pulse routing</h3>
+<p>A uniform channel velocity of 2 m/s was assumed throughout the network. Reach travel time was therefore calculated as</p>
+<p><span class="math display">\[
+\tau_i=\frac{L_i}{v},
+\]</span></p>
+<p>where <span class="math inline">\(v\)</span> is the assumed velocity. The effective-precipitation signal was applied uniformly across the network on a 15-minute model time step. Each reach received a local, length-weighted signal at its midpoint, delayed by half of its reach travel time. Signals arriving from upstream reaches were combined at each confluence and delayed by the full travel time of the receiving reach. Linear interpolation represented delays that fell between 15-minute model steps.</p>
+<p>The accumulated signal for each reach was divided by its total upstream contributing channel length and normalized to the maximum effective-precipitation intensity for display. Network color therefore represents relative routed intensity from zero to one, not discharge. Line width represents Strahler stream order.</p>
+</section>
+<section id="model-assumptions" class="level3">
+<h3 class="anchored" data-anchor-id="model-assumptions">Model assumptions</h3>
+<p>The visualization relies on the following assumptions:</p>
+<ol type="1">
+<li>Precipitation observed at Mammoth Yosemite Airport is applied uniformly across the watershed.</li>
+<li>The event runoff ratio converts hourly precipitation to effective precipitation using a constant linear proportion.</li>
+<li>Channel velocity is spatially and temporally constant at 2 m/s.</li>
+<li>Channel length is used as a proxy source weight rather than measured contributing area.</li>
+<li>Routed signals combine at confluences without explicit hydraulic attenuation, floodplain storage, or loss.</li>
+<li>Groundwater exchange, snow accumulation and melt, infiltration dynamics, and other hillslope-storage processes are not simulated.</li>
+<li>Reach slope is reported as a network characteristic but does not influence velocity in this implementation.</li>
+</ol>
+<p>These assumptions make the animation reproducible and interpretable, but they also limit its use to conceptual visualization rather than calibrated runoff simulation.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="event-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="event-metrics">Event metrics</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Event metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Selected event</td>
+<td style="text-align: right;">January 2, 2017</td>
+</tr>
+<tr class="even">
+<td>Precipitation duration</td>
+<td style="text-align: right;">13 h</td>
+</tr>
+<tr class="odd">
+<td>Total selected precipitation</td>
+<td style="text-align: right;">93.8 mm (3.69 in)</td>
+</tr>
+<tr class="even">
+<td>Maximum hourly precipitation</td>
+<td style="text-align: right;">12.2 mm/h</td>
+</tr>
+<tr class="odd">
+<td>Estimated direct runoff volume</td>
+<td style="text-align: right;">2.473 acre-ft</td>
+</tr>
+<tr class="even">
+<td>Event runoff ratio</td>
+<td style="text-align: right;">0.0184%</td>
+</tr>
+<tr class="odd">
+<td>Effective precipitation depth</td>
+<td style="text-align: right;">0.01724 mm</td>
+</tr>
+<tr class="even">
+<td>Observed peak discharge in display window</td>
+<td style="text-align: right;">37.6 cfs</td>
+</tr>
+<tr class="odd">
+<td>Peak-precipitation to peak-discharge interval</td>
+<td style="text-align: right;">68 h</td>
+</tr>
+<tr class="even">
+<td>Subsequent precipitation in display window</td>
+<td style="text-align: right;">7.1 mm</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="network-and-routing-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="network-and-routing-metrics">Network and routing metrics</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Network metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reaches</td>
+<td style="text-align: right;">3,326</td>
+</tr>
+<tr class="even">
+<td>Nodes</td>
+<td style="text-align: right;">3,327</td>
+</tr>
+<tr class="odd">
+<td>Terminal nodes</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Headwater nodes</td>
+<td style="text-align: right;">1,666</td>
+</tr>
+<tr class="odd">
+<td>Maximum Strahler order</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td>Total channel length</td>
+<td style="text-align: right;">964.50 km</td>
+</tr>
+<tr class="odd">
+<td>Longest flow path</td>
+<td style="text-align: right;">40.68 km</td>
+</tr>
+<tr class="even">
+<td>Assumed channel velocity</td>
+<td style="text-align: right;">2 m/s</td>
+</tr>
+<tr class="odd">
+<td>Maximum modeled channel travel time</td>
+<td style="text-align: right;">5.65 h</td>
+</tr>
+<tr class="even">
+<td>Modeled outlet-pulse peak</td>
+<td style="text-align: right;">January 2 at 13:15 UTC</td>
+</tr>
+<tr class="odd">
+<td>Modeled outlet peak relative intensity</td>
+<td style="text-align: right;">0.839</td>
+</tr>
+<tr class="even">
+<td>Median endpoint slope</td>
+<td style="text-align: right;">0.0510 m/m</td>
+</tr>
+<tr class="odd">
+<td>Reaches with zero endpoint slope</td>
+<td style="text-align: right;">302</td>
+</tr>
+</tbody>
+</table>
+<p>The modeled outlet pulse peaked approximately 4.25 hours after the beginning of the hour containing the maximum observed precipitation intensity. This timing is consistent with the short channel travel times prescribed by the constant-velocity model. It should not be interpreted as a simulation of the much later measured discharge peak.</p>
+</section>
+<section id="synchronized-visualization" class="level3">
+<h3 class="anchored" data-anchor-id="synchronized-visualization">Synchronized visualization</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="outputs/Hot_Creek_Storm_Pulse_Preview.png" class="img-fluid figure-img" alt="Hot Creek stream network with a routed storm pulse displayed beside hourly precipitation and observed discharge."></p>
+<figcaption>Hot Creek synthetic stream network and synchronized precipitation and discharge records. Network color indicates relative routed intensity, line width indicates Strahler order, and the orange vertical line marks the common timestamp.</figcaption>
+</figure>
+</div>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="outputs/Hot_Creek_Storm_Pulse_R.mp4"></video></div>
+<p>The animation synchronizes the relative modeled network intensity, hourly precipitation record, and observed discharge hydrograph. Blue precipitation bars identify the selected storm, while orange bars identify later precipitation that appears in the display window but is excluded from the routed input. Gray reaches indicate negligible modeled intensity. Because the full 96-hour period is compressed into approximately 24 seconds, the initial network response appears rapid; this is consistent with the maximum modeled channel travel time of 5.65 hours.</p>
+</section>
+</section>
+<section id="discussion-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-and-limitations">Discussion and limitations</h2>
+<p>The most important comparison is between the short channel-translation times imposed by the routing model and the much longer timing of the measured gage response. The modeled outlet pulse peaks on January 2 at 13:15 UTC, whereas the highest observed discharge in the display window occurs 68 hours after the maximum hourly precipitation. These quantities are not directly equivalent: the former describes an idealized effective-precipitation signal moving through the channel network, while the latter reflects the integrated watershed response measured at the gage.</p>
+<p>The difference demonstrates why the animation should not be interpreted as a calibrated forecast. The observed hydrograph may reflect antecedent moisture conditions, groundwater and subsurface storage, precipitation phase, snow accumulation or melt, and additional precipitation after the selected event. Because the event occurred in January, temporary snow storage is a plausible contributor to the subdued immediate response; however, the available precipitation and discharge records do not independently establish precipitation phase or quantify snowmelt. The subsequent 7.1 mm of precipitation also complicates attribution of the later discharge peak exclusively to the January 2 event.</p>
+<p>The very small event runoff ratio further limits the absolute effective input. Its value depends on the previous baseflow-separation method, the assumed watershed area, and the use of one airport station to represent basin-wide precipitation. The point precipitation record may not capture orographic variability across the watershed. Similarly, the length-weighting method does not reproduce differences in contributing area, and endpoint slopes derived from a filled DEM can flatten locally. A more physically representative model would incorporate spatially distributed precipitation, precipitation-phase or snowpack information, reach-specific or calibrated velocities, contributing areas, attenuation, and subsurface storage.</p>
+<p>Despite these limitations, the model meets its intended purpose and provides a transparent and reproducible representation of how a prescribed storm signal translates through the topology of the synthetic stream network. Its assumptions remain visible and can be modified in subsequent sensitivity experiments.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>This project connected a DEM-derived synthetic stream network with independently observed precipitation and discharge records to visualize the January 2, 2017 storm pulse in the Hot Creek watershed. The final network contains 3,326 connected reaches, seven Strahler orders, and a 40.68 km longest flow path. Under the assumed 2 m/s channel velocity, the maximum modeled travel time is 5.65 hours.</p>
+<p>The substantially longer interval to the observed discharge peak emphasizes that channel translation alone cannot represent the complete Hot Creek response. Snow and subsurface storage, spatial precipitation variability, antecedent conditions, and later precipitation are all absent or simplified in the model. The animation is therefore most useful as a reproducible visualization of network routing and as a foundation for future sensitivity analysis, rather than as a predictive discharge model.</p>
+</section>
+<section id="reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
+<p>The final animation embedded in this report was generated in R using <code>scripts/route_and_animate.R</code>. The project package also includes the projected stream-network GeoPackage, reach-level attributes, selected hourly precipitation, 15-minute discharge, event metrics, and the modeled outlet signal. Running the script from the RStudio project directory reconstructs the routed signal, animation frames, outlet time series, and final MP4.</p>
+<p>The repository is organized as follows:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data/</code></td>
+<td>Processed event data, reach attributes, network statistics, and routing GeoPackage</td>
+</tr>
+<tr class="even">
+<td><code>scripts/route_and_animate.R</code></td>
+<td>Reproducible routing and animation workflow</td>
+</tr>
+<tr class="odd">
+<td><code>outputs/</code></td>
+<td>Animation, preview image, modeled outlet signal, and generated frames</td>
+</tr>
+<tr class="even">
+<td><code>Hot_Creek_Final.qmd</code></td>
+<td>Quarto report source</td>
+</tr>
+<tr class="odd">
+<td><code>README.md</code></td>
+<td>Setup, workflow, assumptions, and file descriptions</td>
+</tr>
+</tbody>
+</table>
+<p>The large raw DEM and intermediate ArcGIS rasters are not duplicated in the repository. Their derived, analysis-ready reach characteristics are included so the final routing and animation can be reproduced without distributing unnecessarily large source files.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Esri. (n.d.). <em>Hydrology geoprocessing functions—ArcGIS Pro</em>. https://pro.arcgis.com/en/pro-app/latest/arcpy/spatial-analyst/hydrology-geoprocessing-functions.htm</p>
+<p>Menne, M. J., Noone, S., Casey, N. W., Dunn, R. H., McNeill, S., Kantor, D., Thorne, P. W., Orcutt, K., Cunningham, S., &amp; Risavi, N. (2023). <em>Global Historical Climatology Network-Hourly (GHCNh)</em> [Dataset]. NOAA National Centers for Environmental Information. https://doi.org/10.25921/jp3d-3v19</p>
+<p>U.S. Geological Survey. (n.d.). <em>Hot Creek at Flume near Mammoth Lakes, California—Monitoring location USGS-10265150</em>. Water Data for the Nation. https://waterdata.usgs.gov/monitoring-location/USGS-10265150/</p>
+<p>U.S. Geological Survey. (n.d.). <em>StreamStats</em>. https://streamstats.usgs.gov/ss/</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+
+
+
+
+</body></html>
