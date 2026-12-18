@@ -1,6 +1,6 @@
 # Hot Creek storm-pulse working project
 
-GEOG 576 — Hot Creek watershed, January 2, 2017.
+Hot Creek watershed, January 2, 2017.
 
 ## Open the project in RStudio
 
